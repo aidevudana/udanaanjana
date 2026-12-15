@@ -67,6 +67,29 @@ a.tmp-brand .tmp-brand-name::after{content:" \2197";font-size:13px;opacity:.5}
 .fiverr-hire-btn .fiverr-hire-arrow{font-size:13px;opacity:.85;transition:transform .3s ease}
 .fiverr-hire-btn:hover .fiverr-hire-arrow{transform:translate(3px,-3px)}
 @media(max-width:1199px){.cv-card-area{margin-top:0 !important}}
+/* Align each tab to the same grid and remove the template's negative nav margin. */
+.tab-navigation-button.style-2{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;margin:0;padding:10px;box-sizing:border-box}
+.tab-navigation-button.style-2 .nav-item{min-width:0;margin:0}
+.tab-navigation-button.style-2 .nav-item .nav-link{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:12px 10px;text-align:center;white-space:normal}
+.tab-navigation-button.style-2 .nav-item .nav-link:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+@media(max-width:767px){
+  .tab-navigation-button.style-2{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:8px}
+  .tab-navigation-button.style-2 .nav-item{grid-column:span 2}
+  .tab-navigation-button.style-2 .nav-item:nth-last-child(2){grid-column:2 / span 2}
+  .tab-navigation-button.style-2 .nav-item:last-child{grid-column:4 / span 2}
+  .tab-navigation-button.style-2 .nav-item .nav-link{min-height:48px;padding:10px 8px;font-size:15px}
+}
+@media(max-width:380px){
+  .tab-navigation-button.style-2{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tab-navigation-button.style-2 .nav-item:nth-last-child(2){grid-column:span 2}
+  .tab-navigation-button.style-2 .nav-item:last-child{grid-column:2 / span 2}
+}
+@media(prefers-reduced-motion:reduce){
+  .tmp-brand,.dark-arts-photo img,.dark-arts-photo::after,.fiverr-hire-btn,.fiverr-hire-btn .fiverr-hire-arrow{transition:none!important}
+  a.tmp-brand:hover,.dark-arts-photo:hover img,.fiverr-hire-btn:hover,.fiverr-hire-btn:hover .fiverr-hire-arrow{transform:none!important}
+  .wow,.animated,.odometer,.odometer *{animation:none!important;transition:none!important;transition-duration:0s!important}
+  .wow,.animated{visibility:visible!important}
+}
 </style></head>
 <!-- head area end -->
 <body class="spybody index-ten" data-bs-target=".navbar-example2" data-offset="70" data-spy="scroll">
@@ -128,16 +151,16 @@ a.tmp-brand .tmp-brand-name::after{content:" \2197";font-size:13px;opacity:.5}
 <a aria-selected="true" class="nav-link tmp-nav active" data-bs-toggle="tab" href="#v-pills-Javascript" id="v-pills-home-tab" role="tab">About</a>
 </li>
 <li class="nav-item">
-<a aria-selected="true" class="nav-link tmp-nav" data-bs-toggle="tab" href="#v-pills-Design" id="v-pills-profile-tab" role="tab">Resume</a>
+<a aria-selected="false" class="nav-link tmp-nav" data-bs-toggle="tab" href="#v-pills-Design" id="v-pills-profile-tab" role="tab">Resume</a>
 </li>
 <li class="nav-item">
-<a aria-selected="true" class="nav-link tmp-nav" data-bs-toggle="tab" href="#v-pills-Wordpress" id="v-pills-wordpress-tab" role="tab">Work</a>
+<a aria-selected="false" class="nav-link tmp-nav" data-bs-toggle="tab" href="#v-pills-Wordpress" id="v-pills-wordpress-tab" role="tab">Work</a>
 </li>
 <li class="nav-item">
-<a aria-selected="true" class="nav-link tmp-nav" data-bs-toggle="tab" href="#v-pills-settings" id="v-pills-settings-tabs" role="tab">Writing</a>
+<a aria-selected="false" class="nav-link tmp-nav" data-bs-toggle="tab" href="#v-pills-settings" id="v-pills-settings-tabs" role="tab">Writing</a>
 </li>
 <li class="nav-item">
-<a aria-selected="true" class="nav-link tmp-nav" data-bs-toggle="tab" href="#v-pills-python" id="v-pills-python-tabs" role="tab">Contact</a>
+<a aria-selected="false" class="nav-link tmp-nav" data-bs-toggle="tab" href="#v-pills-python" id="v-pills-python-tabs" role="tab">Contact</a>
 </li>
 </ul>
 </div>
@@ -1831,9 +1854,13 @@ enforced at the database level.</p>
 <!-- custom Js -->
 <script src="assets/js/main.js"></script>
 <script>
+function getPortfolioScrollBehavior() {
+  return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+}
+
 document.querySelectorAll('.tab-navigation-button .nav-link[data-bs-toggle="tab"]').forEach(function (btn) {
   btn.addEventListener('click', function () {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: getPortfolioScrollBehavior() });
   });
 });
 </script>

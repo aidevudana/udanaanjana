@@ -77,7 +77,12 @@ $(document).ready(function () {
     // Scroll to top on progress wrap click
     $(".scrollToTop").on("click", function (event) {
       event.preventDefault();
-      $("html, body").animate({ scrollTop: 0 }, duration);
+      var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReducedMotion) {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      } else {
+        $("html, body").stop(true).animate({ scrollTop: 0 }, duration);
+      }
       return false;
     });
   });

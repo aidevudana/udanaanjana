@@ -1,4 +1,14 @@
 jQuery(document).ready(function ($) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        $('.cd-headline.clip').each(function () {
+            var $wrapper = $(this).find('.cd-words-wrapper');
+            var $visibleWord = $wrapper.children('b.is-visible').first();
+            $wrapper.children('b').not($visibleWord).attr('aria-hidden', 'true');
+            if ($visibleWord.length) $wrapper.css('width', Math.ceil($visibleWord.outerWidth()) + 10);
+        });
+        return;
+    }
+
     //set animation timing
     var animationDelay = 2500,
         //loading bar effect

@@ -92,6 +92,7 @@
       document.addEventListener("DOMContentLoaded", function () {
         const overlay = document.querySelector(".background-overlay");
         const closeButton = document.querySelector(".tmp-close-button-audio");
+        if (!overlay) return;
         function checkAndObserve() {
             const videoCard = document.querySelector(".tmp-intro-video-card-wrapper.position-right");
             if (!videoCard) {
@@ -134,6 +135,7 @@
     },
 
     tmpTiltAnimation: function () {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       var tiltActive = document.getElementsByClassName('paralax-image');
 
       if (tiltActive.length) {
@@ -360,6 +362,10 @@
     },
 
     wowActive: function () {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        $(".wow").removeClass("wow animated").css({ visibility: "visible", animation: "none" });
+        return;
+      }
       new WOW().init();
     },
 
@@ -481,12 +487,10 @@
     smoothScroll: function (e) {
       $(document).on("click", '.onepage a[href^="#"]', function (event) {
         event.preventDefault();
-        $("html, body").animate(
-          {
-            scrollTop: $($.attr(this, "href")).offset().top,
-          },
-          2000
-        );
+        var $target = $($.attr(this, "href"));
+        if (!$target.length) return;
+        var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        $("html, body").stop(true).animate({ scrollTop: $target.offset().top }, prefersReducedMotion ? 0 : 650);
       });
     },
 
@@ -890,6 +894,7 @@
     },
 
     lineAnimation: function(){
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       let line_animation = document.querySelectorAll('.for-animation-inner');
       if (line_animation.length) {
         const parent = document.querySelector('.for-animation-inner');
@@ -970,13 +975,6 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     });
 
-    // Add click event listener to scroll to top
-    box.onclick = function () {
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
-    };
   }
 
   // Preloader functionality
@@ -989,5 +987,3 @@ document.addEventListener('DOMContentLoaded', function() {
     removePreloader();
   });
 });
-
-

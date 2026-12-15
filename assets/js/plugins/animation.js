@@ -42,17 +42,24 @@ function initializeScrollAnimationTrigger(rootEl = document, isDesignModeEvent =
         return;
     }
 
+    const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion || typeof window.IntersectionObserver !== "function") {
+        animationTriggerElements.removeClass(TMP_SCROLL_OFFSCREEN_ACTIVATION).addClass(TMP_SCROLL_CANCEL_ACTIVATION);
+        return;
+    }
+
     const observer = new IntersectionObserver(onIntersection, {
         rootMargin: "0px 0px -50px 0px"
     });
     animationTriggerElements.each(function() {
+        $(this).addClass(TMP_SCROLL_OFFSCREEN_ACTIVATION);
         observer.observe(this);
     });
 }
 
 // Initialize zoom-in animation triggers
 function initializeScrollZoomAnimationTrigger() {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if ((window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) || typeof window.IntersectionObserver !== "function") return;
 
     const animationTriggerElements = $(`.${TMP_SCROLL_ZOOM_IN_ACTIVATION}`);
     if (animationTriggerElements.length === 0) return;
