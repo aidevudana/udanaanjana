@@ -73,7 +73,7 @@ differently without an HTTP origin.
 | CV card | Rotating roles via the template's `cd-headline` plugin |
 | About | Three paragraphs: medicine, ventures, creative work |
 | What I Do | 9 cards, three full rows |
-| Education | MBBS + 8 certifications, each with a verify link |
+| Education | Medical Doctor (MBBS) + 8 certifications, each with a verify link |
 | Experience | 6 roles — RAGEC, Doctor WEB, Studio Dark Arts, Med Insight |
 | Portfolio | 6 real projects, 2 with live links |
 | Brands | New section — 7 clients, 4 linked |
